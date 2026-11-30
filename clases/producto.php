@@ -198,8 +198,13 @@ class Producto {
         $pdo = Conexion::obtener();
 
         $columnasPermitidas = ['codigo', 'nombre', 'stock', 'minimo', 'precio', 'vence', 'ubicacion'];
-        $ordenSeguro = in_array($orden, $columnasPermitidas, true) ? 'p.' . $orden : 'p.codigo';
-        $dirSegura   = strtoupper($direccion) === 'DESC' ? 'DESC' : 'ASC';
+        if (!in_array($orden, $columnasPermitidas, true)) {
+            $ordenSeguro = 'p.codigo';
+            $dirSegura   = 'ASC'; // Fuerza orden por defecto si el campo fue manipulado
+        } else {
+            $ordenSeguro = 'p.' . $orden;
+            $dirSegura   = strtoupper($direccion) === 'DESC' ? 'DESC' : 'ASC';
+        }
 
         $pagina    = max(1, $pagina);
         $porPagina = max(1, min(100, $porPagina));
