@@ -1,7 +1,3 @@
--- ==========================================================
--- HITO #3 - INVENTRA (Equipo 06)
--- Script: sql/seed.sql
--- ==========================================================
 SET NAMES utf8mb4;
 
 -- 1. Usuarios de prueba (Contraseña para todos: P4$$w0rd2026.)
