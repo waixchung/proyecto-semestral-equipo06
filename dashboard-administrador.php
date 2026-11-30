@@ -3,28 +3,12 @@
 define('APP_ACCESO', true);
 session_start();
 
-// 1. Verificar que el usuario haya iniciado sesión
-if (!isset($_SESSION['id_usuario'], $_SESSION['rol_usuario'])) {
-    header('Location: inicio-sesion.php');
-    exit;
-}
-
-// 2. Obtener y normalizar el rol del usuario
-$rol_actual = strtolower(trim((string)$_SESSION['rol_usuario']));
-
-// 3. Permitir acceso únicamente al administrador
-if ($rol_actual !== 'administrador') {
-    http_response_code(403);
-    exit(
-        '<h2>403 - Acceso denegado</h2>' .
-        '<p>No tienes permisos para acceder al dashboard de administrador.</p>' .
-        '<a href="index.php">Volver al inicio</a>'
-    );
-}
-
 require_once __DIR__ . '/includes/funciones.php';
 require_once __DIR__ . '/clases/Conexion.php';
 require_once __DIR__ . '/clases/Producto.php';
+
+// Verificar sesión activa y permitir acceso únicamente al administrador
+verificarAcceso(['administrador']);
 
 $titulo_pagina       = 'Dashboard Administrador · Inventario';
 $pagina_actual       = 'dashboard';

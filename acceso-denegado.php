@@ -1,42 +1,47 @@
 <?php
-
+// acceso-denegado.php
 define('APP_ACCESO', true);
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+http_response_code(403);
 
-// Configuración de variables contextuales
-$titulo_pagina = 'Acceso denegado';
-// Nota: En el futuro esto vendrá de la sesión ($_SESSION['rol'])
-$rol_usuario = 'Encargado de inventario'; 
-$usuario_autenticado = true; 
-$pagina_actual = ''; // No hay pestaña activa en el menú para esta página
+require_once __DIR__ . '/includes/funciones.php';
 
-// Carga de componentes modulares
-require_once 'includes/encabezado.php';
-require_once 'includes/menu.php';
+$titulo_pagina       = 'Acceso denegado · Inventario';
+$pagina_actual       = '';
+$usuario_autenticado = isset($_SESSION['id_usuario'], $_SESSION['rol_usuario']);
+$rol_usuario         = $usuario_autenticado ? strtolower(trim((string)$_SESSION['rol_usuario'])) : 'invitado';
+$nombre_usuario      = $_SESSION['usuario_nombre'] ?? '';
+
+$dashboards = [
+    'administrador' => 'dashboard-administrador.php',
+    'encargado'     => 'dashboard-encargado.php',
+    'recepcionista' => 'dashboard-recepcionista.php'
+];
+$url_retorno   = $dashboards[$rol_usuario] ?? 'inicio-sesion.php';
+$texto_retorno = $usuario_autenticado ? 'Volver al dashboard' : 'Iniciar sesión';
+
+require_once __DIR__ . '/includes/encabezado.php';
+require_once __DIR__ . '/includes/menu.php';
 ?>
 
-<main id="eq06-principal" class="eq06-recurso">
-  <section class="eq06-tarjeta-recurso" aria-labelledby="eq06-titulo-recurso">
-    <h1 id="eq06-titulo-recurso">Acceso denegado</h1>
-    <p>Tu cuenta no tiene permiso para acceder a esta función.</p>
-    <nav class="eq06-acciones eq06-retorno-recurso" aria-label="Opciones de retorno">
-      <!-- Se actualiza el enlace estático al nuevo panel de control unificado en PHP -->
-      <a class="eq06-boton" href="panel.php">Volver al dashboard</a>
-    </nav>
+<main id="eq06-principal" class="eq06-main">
+  <section class="eq06-seccion" style="max-width: 540px; margin: 40px auto; padding: 28px; background: #fff; border: 1px solid #ddd; border-top: 4px solid #A61E4D; border-radius: 6px;">
+    <h1 style="margin-top: 0; color: #1f2937;">Acceso denegado</h1>
+    <p style="color: #4b5563; line-height: 1.5;">
+      Tu cuenta (<strong><?php echo e(ucfirst($rol_usuario)); ?></strong>) no tiene permisos para acceder a esta función o pantalla.
+    </p>
+    <div style="margin-top: 20px;">
+      <a class="eq06-btn" href="<?php echo e($url_retorno); ?>" style="display: inline-block; background-color: #A61E4D; color: #fff; padding: 10px 18px; text-decoration: none; border-radius: 4px; font-weight: bold;">
+        <?php echo e($texto_retorno); ?>
+      </a>
+    </div>
   </section>
-  <aside class="eq06-ayuda-recurso" aria-labelledby="eq06-titulo-retorno">
-    <h2 class="eq06-oculto" id="eq06-titulo-retorno">Retorno sin sesión</h2>
-    <article>
-      <h3 class="eq06-oculto">Acceso al inicio del sistema</h3>
-      <p>Si no has iniciado sesión, <a href="login.php">volver al inicio</a>.</p>
-    </article>
-  </aside>
-  <!-- Vista estática para Encargado de inventario.
-       Al implementar la lógica se ajustarán menú y destino al rol.
-       Sin sesión, se mostrará navegación pública y retorno al Inicio (P01).
-       La autorización debe comprobarse también para URL directa.
-       Esta página no impone permisos ni devuelve un estado HTTP real. -->
+
+  <?php if (!$usuario_autenticado): ?>
+    <p style="max-width: 540px; margin: 12px auto;">Si no has iniciado sesión, <a href="inicio-sesion.php">volver al inicio</a>.</p>
+  <?php endif; ?>
 </main>
 
-<?php
-require_once 'includes/pie.php';
-?>
+<?php require_once __DIR__ . '/includes/pie.php'; ?>
