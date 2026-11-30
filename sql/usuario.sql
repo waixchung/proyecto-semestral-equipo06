@@ -1,9 +1,11 @@
-<?php
-defined('APP_ACCESO') or exit('Acceso denegado');
+-- sql/usuario.sql
+-- Creación de usuario dedicado con privilegios mínimos para INVENTRA (sin usar root)
 
-return [
-    'host'    => 'localhost',
-    'bd'      => 'inventra_db',
-    'usuario' => 'inventra_user',
-    'clave'   => ''ClaveFicticia2026!'
-];
+CREATE USER IF NOT EXISTS 'inventra_user'@'localhost' IDENTIFIED BY 'Inventra2026!Segura';
+
+-- Otorgar únicamente permisos de manipulación de datos y ejecución de procedimientos
+GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE
+ON inventra_db.*
+TO 'inventra_user'@'localhost';
+
+FLUSH PRIVILEGES;
