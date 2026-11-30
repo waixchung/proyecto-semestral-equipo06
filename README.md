@@ -193,7 +193,7 @@ proyecto-semestral-equipo06/
 | Integrante | Rol Asignado | Rama de Trabajo | Revisor de PR |
 | :--- | :--- | :--- | :--- |
 | **Wai Chung** | Líder de Proyecto y Repositorio | `int1/repo-config-seguridad` | Integrante 1 |
-| **Integrante 2** | Desarrollo: BD y Entidad Principal (`productos`) | `int2/bd-productos` | Integrante 2 |
+| **Edison Centella** | Desarrollo: BD y Entidad Principal (`productos`) | `int2/bd-productos` | Integrante 2 |
 | **Marlon Medina** | Diseño, UX y Segunda Entidad (`proveedores`) | `int3/crud-secundario-ui` | Integrante 3 |
 | **Carlos Coba** | Calidad, Seguridad, Auditoría y Documentación | `int4/auditoria-sp-docs` | Integrante 4 |
 
